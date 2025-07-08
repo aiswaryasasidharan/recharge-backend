@@ -245,59 +245,59 @@ if not DEBUG:
     CSRF_COOKIE_HTTPONLY = True
 
 # Logging Configuration
-LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'formatters': {
-        'verbose': {
-            'format': '{levelname} {asctime} {module} {process:d} {thread:d} {message}',
-            'style': '{',
-        },
-        'simple': {
-            'format': '{levelname} {message}',
-            'style': '{',
-        },
-    },
-    'handlers': {
-        'file': {
-            'level': 'INFO',
-            'class': 'logging.FileHandler',
-            'filename': BASE_DIR / 'logs' / 'django.log',
-            'formatter': 'verbose',
-        },
-        'console': {
-            'level': 'DEBUG' if DEBUG else 'INFO',
-            'class': 'logging.StreamHandler',
-            'formatter': 'simple',
-        },
-    },
-    'root': {
-        'handlers': ['console'] if DEBUG else ['file', 'console'],
-        'level': 'DEBUG' if DEBUG else 'INFO',
-    },
-    'loggers': {
-        'django': {
-            'handlers': ['console'] if DEBUG else ['file', 'console'],
-            'level': 'DEBUG' if DEBUG else 'INFO',
-            'propagate': False,
-        },
-        'django.db.backends': {
-            'handlers': ['console'] if DEBUG else ['file'],
-            'level': 'DEBUG' if DEBUG else 'ERROR',
-            'propagate': False,
-        },
-        'accounts': {
-            'handlers': ['console'] if DEBUG else ['file', 'console'],
-            'level': 'DEBUG' if DEBUG else 'INFO',
-            'propagate': False,
-        },
-        'wallet': {
-            'handlers': ['console'] if DEBUG else ['file', 'console'],
-            'level': 'DEBUG' if DEBUG else 'INFO',
-            'propagate': False,
-        },
-    },
-}
+# LOGGING = {
+#     'version': 1,
+#     'disable_existing_loggers': False,
+#     'formatters': {
+#         'verbose': {
+#             'format': '{levelname} {asctime} {module} {process:d} {thread:d} {message}',
+#             'style': '{',
+#         },
+#         'simple': {
+#             'format': '{levelname} {message}',
+#             'style': '{',
+#         },
+#     },
+#     'handlers': {
+#         'file': {
+#             'level': 'INFO',
+#             'class': 'logging.FileHandler',
+#             'filename': BASE_DIR / 'logs' / 'django.log',
+#             'formatter': 'verbose',
+#         },
+#         'console': {
+#             'level': 'DEBUG' if DEBUG else 'INFO',
+#             'class': 'logging.StreamHandler',
+#             'formatter': 'simple',
+#         },
+#     },
+#     'root': {
+#         'handlers': ['console'] if DEBUG else ['file', 'console'],
+#         'level': 'DEBUG' if DEBUG else 'INFO',
+#     },
+#     'loggers': {
+#         'django': {
+#             'handlers': ['console'] if DEBUG else ['file', 'console'],
+#             'level': 'DEBUG' if DEBUG else 'INFO',
+#             'propagate': False,
+#         },
+#         'django.db.backends': {
+#             'handlers': ['console'] if DEBUG else ['file'],
+#             'level': 'DEBUG' if DEBUG else 'ERROR',
+#             'propagate': False,
+#         },
+#         'accounts': {
+#             'handlers': ['console'] if DEBUG else ['file', 'console'],
+#             'level': 'DEBUG' if DEBUG else 'INFO',
+#             'propagate': False,
+#         },
+#         'wallet': {
+#             'handlers': ['console'] if DEBUG else ['file', 'console'],
+#             'level': 'DEBUG' if DEBUG else 'INFO',
+#             'propagate': False,
+#         },
+#     },
+# }
 
 # Create logs directory if it doesn't exist
 import os
