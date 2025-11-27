@@ -162,7 +162,7 @@ def login_email(request):
                 "application/json": {
                     "message": "OTP generated successfully",
                     "otp": "123456",
-                    "expires_in": "1 minute"
+                    "expires_in": "5 minute"
                 }
             }
         ),
@@ -195,7 +195,7 @@ def generate_otp(request):
         return Response({
             'message': 'OTP generated successfully',
             'otp': otp_code,  # Remove this in production
-            'expires_in': '1 minute'
+            'expires_in': '5 minute'
         }, status=status.HTTP_200_OK)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
